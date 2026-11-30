@@ -36,3 +36,5 @@ Zed 的 Import Threads 打开所选 agent，查询其会话列表，沿着 `next
 | 其他 Registry 条目 | 使用各条目声明的分发与启动参数。逐个供应商的登录及模型回复不在本次实测范围内 |
 
 项目内的回归测试启动独立 ACP 子进程，覆盖新建、跨进程续聊、历史回放、同 ID 跨 agent 隔离、分页循环、权限往返、管道输入、超时取消和错误帧。安装测试覆盖校验失败回滚和压缩包路径越界。索引基准在 Apple M4 上针对一万条记录执行实际打开数据库、按键查询和关闭的完整过程，三次结果为 **52–62 µs/次**。在另一组完整命令测试中，预热文件缓存后，对一万条记录中的同一 ID 启动 60 个独立的 `harness locate --json` 进程，端到端中位数为 **4.57 ms**，P95 为 **5.10 ms**。两组测量均不含模型调用。
+
+在 macOS arm64 上执行了 `go vet ./...` 和 `go test -race ./...`。同一源码构建的五组测试在 Linux amd64 上以普通用户身份全部通过。Windows amd64 完成交叉编译，尚未做原生运行验证。发布后还从 GitHub 重新执行了 `go install github.com/leezhuuuuu/harness-cli/cmd/harness@latest`，安装产物返回版本 `0.1.0`。
