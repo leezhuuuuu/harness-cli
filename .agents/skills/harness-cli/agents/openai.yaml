@@ -1,0 +1,4 @@
+interface:
+  display_name: "Harness CLI"
+  short_description: "调用外部 coding agent，按原 ID 续聊、中断任务或打开原生会话"
+  default_prompt: "用 $harness-cli 找到 Claude 在当前项目中的会话，列出 ID 和标题。"
